@@ -6,7 +6,7 @@
 
 - [JoyandAI/OpenMicroDuck](https://github.com/JoyandAI/OpenMicroDuck): robot design, six ONNX policies, CPU-only Motion Lab. Motion Lab **replays policies**, it is **not** PPO training.
 - [JoyandAI/microduck_rl](https://github.com/JoyandAI/microduck_rl): MJLab + MuJoCo Warp + PPO training.
-- Use the dedicated HD1910 robot / BAM m6 task \`Mjlab-Velocity-Flat-Backlash-OpenMD\` rather than \`...MicroDuck\` (original XL330).
+- Use the dedicated HD1910 robot / BAM m6 task `Mjlab-Velocity-Flat-Backlash-OpenMD` rather than `...MicroDuck` (original XL330).
 - Training uses an NVIDIA GPU, normally on Ubuntu x86_64. A macOS laptop can run CPU-only Motion Lab; Radxa is intended for later 50 Hz inference, not large-scale PPO training.
 - OpenMD observation/actions: **[1,61] → [1,14]**, with 14 actuated motion joints (mouth not part of network output); separate ID 200 is the likely IMU bridge.
 
@@ -28,11 +28,11 @@ python3 --version
 which python3 git
 ~~~
 
-Confirm lab policy / other users' GPU load. Use a writable project directory with sufficient storage for CUDA wheels and checkpoints; avoid arbitrary \`sudo apt upgrade\` on shared servers. Never publish SSH passwords, keys, private IPs, hostnames, environment secrets or W&B tokens.
+Confirm lab policy / other users' GPU load. Use a writable project directory with sufficient storage for CUDA wheels and checkpoints; avoid arbitrary `sudo apt upgrade` on shared servers. Never publish SSH passwords, keys, private IPs, hostnames, environment secrets or W&B tokens.
 
 ## Phase B — fetch the exact OpenMD training branch
 
-Choose a writable filesystem with adequate quota (illustrated as \`$HOME/projects\`; adapt to server policy).
+Choose a writable filesystem with adequate quota (illustrated as `$HOME/projects`; adapt to server policy).
 
 ~~~bash
 mkdir -p "$HOME/projects"
@@ -68,7 +68,7 @@ PY
 python scripts/check_openmd_training.py
 ~~~
 
-Look for \`HD-1910 m6 OK\` and correct OpenMD task registration. The upstream install script derives package constraints from \`uv.lock\`; avoid substituting unrelated versions by hand.
+Look for `HD-1910 m6 OK` and correct OpenMD task registration. The upstream install script derives package constraints from `uv.lock`; avoid substituting unrelated versions by hand.
 
 ## Phase D — smoke-test PPO before a long run
 
@@ -79,7 +79,7 @@ train "$TASK" --env.scene.num-envs 64 --agent.max-iterations 5 \
   --agent.seed 42 --agent.logger tensorboard --agent.run-name "smoke_m6_$TAG"
 ~~~
 
-Pass if five updates complete, losses/rewards are finite, no \`nan_state\` episodes, logs/checkpoint are generated, and the virtual robot assets load correctly. This is **not yet a trained walking gait**.
+Pass if five updates complete, losses/rewards are finite, no `nan_state` episodes, logs/checkpoint are generated, and the virtual robot assets load correctly. This is **not yet a trained walking gait**.
 
 ## Phase E — full baseline training on approved GPU resources
 
@@ -101,7 +101,7 @@ Locate your run and checkpoint (adjust path to actual experiment directory):
 find logs/rsl_rl/openmd_velocity -type f -name 'model_*.pt' | sort -V | tail -10
 ~~~
 
-After setting \`PT=/absolute/path/to/model_xxxx.pt\`:
+After setting `PT=/absolute/path/to/model_xxxx.pt`:
 
 ~~~bash
 TASK=Mjlab-Velocity-Flat-Backlash-OpenMD
@@ -112,7 +112,7 @@ python scripts/export.py "$TASK" --checkpoint-file "$PT" --num-envs 1 --onnx-fil
 python scripts/check_openmd_training.py --onnx exports/openmd_walk_candidate.onnx
 ~~~
 
-Export through the provided \`scripts/export.py\` so observation normalization is baked into ONNX. Validate 61D input/14D output, finite action values, and file SHA-256. Track multiple seeds; measure falling, stable walking, command-tracking error, slip, joint limits and cross-randomization robustness. Do not choose by reward alone. No real-hardware tests until the damaged shell is fixed and safety gates in [runtime diagnostics](04-runtime-diagnostics.md) are cleared.
+Export through the provided `scripts/export.py` so observation normalization is baked into ONNX. Validate 61D input/14D output, finite action values, and file SHA-256. Track multiple seeds; measure falling, stable walking, command-tracking error, slip, joint limits and cross-randomization robustness. Do not choose by reward alone. No real-hardware tests until the damaged shell is fixed and safety gates in [runtime diagnostics](04-runtime-diagnostics.md) are cleared.
 
 ## Phase G — CPU Motion Lab preview (no new training)
 
@@ -125,7 +125,7 @@ cd OpenMicroDuck/motion-lab
 ./run.sh
 ~~~
 
-The local browser visits \`http://127.0.0.1:18765\`. This runs pre-trained ONNX in CPU MuJoCo, not GPU PPO. It offers visual sanity checks of standing/walking etc. For evaluation of a newly trained \`.pt\`, prefer the matching mjlab task first; Motion Lab has its own modeling assumptions.
+The local browser visits `http://127.0.0.1:18765`. This runs pre-trained ONNX in CPU MuJoCo, not GPU PPO. It offers visual sanity checks of standing/walking etc. For evaluation of a newly trained `.pt`, prefer the matching mjlab task first; Motion Lab has its own modeling assumptions.
 
 ## Exit criteria
 
