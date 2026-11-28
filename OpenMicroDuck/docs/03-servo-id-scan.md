@@ -5,8 +5,8 @@
 - Radxa ZERO 3W Debian and SSH working.
 - Zero Robot HAT seated on the correct 40-pin header.
 - Servo bus has **independent power** via the intended HAT power input; verify polarity, wiring, and battery limits before switching it on. Radxa USB-C alone does not establish servo-bus power.
-- \`/dev/ttyS2\` maps to the HAT UART2 path, has the correct pinmux, and is not owned by \`robotd\`, a serial console, or another application.
-- Confirm \`/etc/robot/robotd.toml\` says \`variant = "open_microduck"\` and \`driver = "hd1910"\`. This script is **not** for original XL330 Dynamixel 2.0 devices.
+- `/dev/ttyS2` maps to the HAT UART2 path, has the correct pinmux, and is not owned by `robotd`, a serial console, or another application.
+- Confirm `/etc/robot/robotd.toml` says `variant = "open_microduck"` and `driver = "hd1910"`. This script is **not** for original XL330 Dynamixel 2.0 devices.
 - Hardware shell is damaged: read-only Ping only. Do not enable torque, set position, change IDs or run robot init.
 
 ## 1. Verify the serial path and config (non-mutating)
@@ -18,7 +18,7 @@ sudo dmesg | grep -Ei 'fiq|ttyS2|uart2' | tail -n 40
 grep -A 12 '^\[bus\]' /etc/robot/robotd.toml
 ~~~
 
-Note: \`Registered FIQ tty driver\` by itself does not prove a UART2 conflict. \`base_baud = 1500000\` in dmesg is driver metadata; the scan explicitly uses 1,000,000 bps.
+Note: `Registered FIQ tty driver` by itself does not prove a UART2 conflict. `base_baud = 1500000` in dmesg is driver metadata; the scan explicitly uses 1,000,000 bps.
 
 ## 2. Install only the needed serial Python package (on Radxa, not Mac)
 
@@ -28,11 +28,11 @@ sudo apt install -y python3-serial
 /usr/bin/python3 -c "import serial; print(serial.__version__)"
 ~~~
 
-Field session used Debian Bookworm package \`python3-serial 3.5-1.1\` and printed \`3.5\`. Installation on Mac is unnecessary; Mac is only the SSH client.
+Field session used Debian Bookworm package `python3-serial 3.5-1.1` and printed `3.5`. Installation on Mac is unnecessary; Mac is only the SSH client.
 
 ## 3. Execute the scan (non-motion, writes only the PING instruction to the UART)
 
-Copy \`scripts/scan_hd1910.py\` to \`~/scan_hd1910.py\` on the Radxa (e.g. scp from your Mac), then:
+Copy `scripts/scan_hd1910.py` to `~/scan_hd1910.py` on the Radxa (e.g. scp from your Mac), then:
 
 ~~~bash
 sudo /usr/bin/python3 ~/scan_hd1910.py
@@ -77,4 +77,4 @@ Duplicate IDs cannot be distinguished reliably by a shared-bus scan. Verify any 
 
 ## 5. When nothing replies
 
-\`Detected IDs: []\` means **no validated response**, not “all servos are dead”. Check HAT servo power first (this was the real issue in the field session), then connector orientation, half-duplex translator, UART2 pinmux, device ownership, protocol/baud and physical cable continuity. Never brute-force write register values to “test”.
+`Detected IDs: []` means **no validated response**, not “all servos are dead”. Check HAT servo power first (this was the real issue in the field session), then connector orientation, half-duplex translator, UART2 pinmux, device ownership, protocol/baud and physical cable continuity. Never brute-force write register values to “test”.
