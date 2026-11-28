@@ -7,10 +7,10 @@
 | Milestone | Status | Evidence |
 |---|---|---|
 | Radxa ZERO 3W Debian boots | ✅ | Debian shell and SSH access obtained |
-| Mac → Radxa SSH | ✅ | Interactive \`radxa@radxa-zero3\` prompt |
-| UART2 device | ✅ | \`/dev/ttyS2\` at \`fe660000.serial\`, 16550A |
-| OpenMicroDuck runtime | ⚠️ partial | \`robotctl\` present; \`robotd\` binary present, systemd unit absent |
-| Zero Robot HAT bus | ✅ | Config \`variant = "open_microduck"\`, \`driver = "hd1910"\`, \`port = "/dev/ttyS2"\` |
+| Mac → Radxa SSH | ✅ | Interactive `radxa@radxa-zero3` prompt |
+| UART2 device | ✅ | `/dev/ttyS2` at `fe660000.serial`, 16550A |
+| OpenMicroDuck runtime | ⚠️ partial | `robotctl` present; `robotd` binary present, systemd unit absent |
+| Zero Robot HAT bus | ✅ | Config `variant = "open_microduck"`, `driver = "hd1910"`, `port = "/dev/ttyS2"` |
 | All 15 servo IDs | ✅ | 10–14, 20–24, 30–34 responded to read-only Ping at 1 Mbps |
 | IMU bridge address | ✅ bus response | ID 200 responded; no functional IMU validation yet |
 | RL training | ⏳ | Planned on separate NVIDIA GPU Linux server |
@@ -44,7 +44,7 @@ Independent offline pipeline: NVIDIA Linux server → MJLab/MuJoCo Warp + BAM HD
 ## Safety and provenance
 
 - This repository records **completed observations** separately from **proposed tests**. It does not claim that a PPO training run has completed.
-- Keep the physical robot unpowered for training. A broken mechanical shell means no \`robotctl robot init\`, no joint torque/motion experiments, and no policy-on-hardware tests.
+- Keep the physical robot unpowered for training. A broken mechanical shell means no `robotctl robot init`, no joint torque/motion experiments, and no policy-on-hardware tests.
 - Never connect 7.4–8.4 V to Radxa USB-C/5V GPIO pins. Verify battery connector polarity and HAT revision before applying power. Remove power before rewiring.
 - Do not store Wi-Fi passwords, SSH keys, token strings, private hostnames, or public-facing server credentials in Git.
 - These notes were prepared from an actual 2026-11-28 terminal session and cross-checked against upstream repository documentation. Command outputs may differ by image and runtime version.
