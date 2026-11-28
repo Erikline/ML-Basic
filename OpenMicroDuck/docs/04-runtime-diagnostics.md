@@ -2,13 +2,13 @@
 
 ## Observed software and state
 
-The machine had \`/usr/local/bin/robotctl\` resolving to a binary under \`/opt/robot/daemon/releases/0.13.3-stable-gate/bin/robotctl\`; \`robotctl version\` printed \`robotctl 0.13.2 rev unknown\`. **The release path and printed binary version differ**; investigate before trying to deploy policies.
+The machine had `/usr/local/bin/robotctl` resolving to a binary under `/opt/robot/daemon/releases/0.13.3-stable-gate/bin/robotctl`; `robotctl version` printed `robotctl 0.13.2 rev unknown`. **The release path and printed binary version differ**; investigate before trying to deploy policies.
 
-\`/opt/robot/daemon/current/bin/\` contained \`robotctl\`, \`robotd\`, \`configd\`, \`updaterd\` and other daemons, but \`systemctl status robotd\` returned \`Unit robotd.service could not be found\`. \`systemctl list-unit-files --all | grep ...\` returned no matching service entries, \`journalctl -u robotd\` returned no entries, and \`robotctl health\` showed missing sockets:
+`/opt/robot/daemon/current/bin/` contained `robotctl`, `robotd`, `configd`, `updaterd` and other daemons, but `systemctl status robotd` returned `Unit robotd.service could not be found`. `systemctl list-unit-files --all | grep ...` returned no matching service entries, `journalctl -u robotd` returned no entries, and `robotctl health` showed missing sockets:
 
-- \`/run/robotd.sock\`
-- \`/run/configd.sock\`
-- \`/run/updaterd.sock\`
+- `/run/robotd.sock`
+- `/run/configd.sock`
+- `/run/updaterd.sock`
 
 **Interpretation:** the binaries exist, but the service units were not registered/installed and no daemons were listening at the expected sockets. This is not a missing Python servo library and not proof of hardware failure.
 
@@ -30,11 +30,11 @@ grep -A 15 '^\[bus\]' /etc/robot/robotd.toml
 
 ## No blind service installation
 
-Do **not** invent a minimal \`robotd.service\` or use a random \`ExecStart\` taken from unrelated hardware. The official deployment lifecycle can include environment variables, dependent services, updater logic, runtime libraries, policy paths, udev and hardware initialization. Restoring a unit requires comparing the installed release with the **matching upstream revision** and installation scripts.
+Do **not** invent a minimal `robotd.service` or use a random `ExecStart` taken from unrelated hardware. The official deployment lifecycle can include environment variables, dependent services, updater logic, runtime libraries, policy paths, udev and hardware initialization. Restoring a unit requires comparing the installed release with the **matching upstream revision** and installation scripts.
 
-Do not run \`sudo systemctl start robotd\`, \`robotctl robot init\`, \`robotctl robot relax\`, policy load or any motion commands until the broken shell is repaired and the mechanism mechanically supported. Start/initialization may touch firmware, torque and joint targets even if the intention is only “health.”
+Do not run `sudo systemctl start robotd`, `robotctl robot init`, `robotctl robot relax`, policy load or any motion commands until the broken shell is repaired and the mechanism mechanically supported. Start/initialization may touch firmware, torque and joint targets even if the intention is only “health.”
 
-If the goal is **only** to establish bus presence, use the isolated read-only Ping script while \`robotd\` is stopped; it successfully confirmed 16 replies during this field test.
+If the goal is **only** to establish bus presence, use the isolated read-only Ping script while `robotd` is stopped; it successfully confirmed 16 replies during this field test.
 
 ## After physical repair: acceptance gates
 
